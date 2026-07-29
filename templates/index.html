@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Price Prediction</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        input { padding: 10px; margin: 5px; width: 200px; }
+        button { padding: 10px 20px; background: #4CAF50; color: white; border: none; }
+    </style>
+</head>
+<body>
+    <h1>Car Price Prediction 🚗</h1>
+    <form action="/predict" method="post">
+        <input type="number" name="km_driven" placeholder="KM Driven" required><br>
+        <input type="number" name="year" placeholder="Year e.g. 2018" required><br>
+        <button type="submit">Predict Price</button>
+    </form>
+    <h2 style="color:green;">{{ prediction }}</h2>
+</body>
+</html>
