@@ -1,11 +1,22 @@
-from flask import Flask, render_template, request
+import gdown
+import os
 import pickle
-import numpy as np
+from flask import Flask, render_template, request
 
-app = Flask(__name__)
+# === MODEL AUTO DOWNLOAD ===
+MODEL_PATH = "model.pkl"
+DRIVE_URL = "https://drive.google.com/uc?id=1t7MOh_MRJX168Q8ioICQSgDbVYcGlF7S"
 
-# Model load karo
-model = pickle.load(open('model.pkl', 'rb'))
+if not os.path.exists(MODEL_PATH):
+    print("Downloading model from Google Drive...")
+    gdown.download(DRIVE_URL, MODEL_PATH, quiet=False)
+
+# Load model
+model = pickle.load(open(MODEL_PATH, 'rb'))
+# === END ===
+
+
+app = Flask(_name_)
 
 @app.route('/')
 def home():
@@ -13,21 +24,10 @@ def home():
 
 @app.route('/predict', methods=['POST'])
 def predict():
-    # Form se 7 cheezein lo
-    year = int(request.form['Year'])
-    present_price = float(request.form['Present_Price'])
-    kms_driven = int(request.form['Kms_Driven'])
-    owner = int(request.form['Owner'])
-    fuel_type = int(request.form['Fuel_Type'])
-    seller_type = int(request.form['Seller_Type'])
-    transmission = int(request.form['Transmission'])
-    
-    # 7 features ke saath prediction
-    features = [[year, present_price, kms_driven, owner, fuel_type, seller_type, transmission]]
-    prediction = model.predict(features)
-    output = round(prediction[0], 2)
-    
-    return render_template('index.html', prediction=f'Predicted Car Price: {output} Lakhs')
+    # tumhara purana predict wala code yahan rahega
+    # ...
+    return render_template('result.html', prediction_text=result)
 
-if __name__ == "__main__":
+if _name_ == "_main_":
     app.run(debug=True)
+   
